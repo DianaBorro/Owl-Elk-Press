@@ -25,8 +25,7 @@ function Bookshelf() {
 
                 <BookCard
                     title="The Street Artist's Faun"
-                    stripePriceId="price_1UDnIiCAtLYbctKhXhqu51Kd"
-                    //stripePriceId="price_1U9Y1lFeEIEfaRhKOFXHKZeqd"
+                    stripePriceId="price_1UX6RrCAtLYbctKhQwwAqO14"
                     genreTag="Mythic Fiction, Romantasy"
                     synopsis=" This is the story of a street artist and her prisoner, a faun.
                      He ought to hate her, yet he knows nothing but love for her.

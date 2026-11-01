@@ -1,10 +1,12 @@
 import './App.css';
 import Header from './Components/Header';
 import HeroChamber from "./Components/HeroChamber.tsx";
-import PublishingHouseSpecs from "./Components/About.tsx";
+import About from "./Components/About.tsx";
 import Bookshelf from "./Components/Bookshelf.tsx";
 import Author from "./Components/Author.tsx";
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
+import {NovelNestBanner} from "./Components/NovelNestBanner.tsx";
+import {NovelNestDashboard} from "./Components/NovelNestDashboard.tsx";
 
 function App() {
     useEffect(() => {
@@ -17,18 +19,48 @@ function App() {
             document.body.setAttribute('data-theme', 'default');
         }
     }, []);
+
+    const [currentPath, setCurrentPath] = useState<string>(window.location.pathname);
+    const [isLoggedIn, setIsLoggedIn] = useState<boolean>(!!localStorage.getItem('novel_nest_token'));
+
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('token');
+
+        if (token) {
+            localStorage.setItem('novel_nest_token', token);
+            setIsLoggedIn(true);
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        const handlePopState = () => {
+            setCurrentPath(window.location.pathname);
+        };
+
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+    }, []);
+
+    const navigateTo = (path: string) => {
+        window.history.pushState({}, '', path);
+        setCurrentPath(path);
+    };
     
     return (
         <div className="site-container">
             <Header />
-            <HeroChamber />
-
+            
+            {currentPath === '/novelnest' ? (
+                <NovelNestDashboard isLoggedIn={isLoggedIn} navigateTo={navigateTo} />
+            ) : (
+                <NovelNestBanner/>)};
+                <HeroChamber />
             <main className="main-content">
-                <PublishingHouseSpecs />
+                <About />
                 <Bookshelf />
                 <Author />
             </main>
-
+            
             <footer id="contact" className="site-footer">
                 <div className="footer-content">
                     <p>&copy; {new Date().getFullYear()} Owl & Elk Press. All rights reserved.</p>
