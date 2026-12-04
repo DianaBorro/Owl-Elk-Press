@@ -4,12 +4,12 @@ import HeroChamber from "./Components/HeroChamber.tsx";
 import About from "./Components/About.tsx";
 import Bookshelf from "./Components/Bookshelf.tsx";
 import Author from "./Components/Author.tsx";
-import {useEffect, useState} from "react";
+/*import {useEffect, useState} from "react";
 import {NovelNestBanner} from "./Components/NovelNestBanner.tsx";
-import {NovelNestDashboard} from "./Components/NovelNestDashboard.tsx";
+import {NovelNestDashboard} from "./Components/NovelNestDashboard.tsx";*/
 
 function App() {
-    useEffect(() => {
+    /* useEffect(() => {
         const today = new Date();
         const month = today.getMonth();
         
@@ -44,16 +44,16 @@ function App() {
     const navigateTo = (path: string) => {
         window.history.pushState({}, '', path);
         setCurrentPath(path);
-    };
+    };*/
     
     return (
         <div className="site-container">
             <Header />
             
-            {currentPath === '/novelnest' ? (
+            {/*{currentPath === '/novelnest' ? (
                 <NovelNestDashboard isLoggedIn={isLoggedIn} navigateTo={navigateTo} />
             ) : (
-                <NovelNestBanner/>)};
+                <NovelNestBanner/>)};*/}
                 <HeroChamber />
             <main className="main-content">
                 <About />
